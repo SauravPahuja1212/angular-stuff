@@ -1,0 +1,119 @@
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--bg-primary);
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  .main-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background: linear-gradient(135deg, var(--surface-secondary) 0%, var(--surface-tertiary) 100%);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-md);
+    position: relative;
+    z-index: 200;
+
+    .nav-brand {
+      h1 {
+        margin: 0;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+
+      .nav-link {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1.5rem;
+        color: var(--text-secondary);
+        text-decoration: none;
+        border-radius: 6px;
+        transition: all var(--transition-fast);
+        font-size: 0.875rem;
+        font-weight: 500;
+
+        &:hover {
+          background: var(--hover-primary);
+          color: var(--text-primary);
+        }
+
+        &.active {
+          background: var(--hover-primary);
+          color: var(--text-primary);
+          box-shadow: var(--shadow-sm);
+        }
+
+        .icon {
+          font-size: 1rem;
+        }
+      }
+    }
+  }
+
+  .main-content {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    background: var(--bg-primary);
+  }
+}
+
+// Global styles for the entire application
+:host {
+  display: block;
+  height: 100vh;
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .app-container {
+    .main-nav {
+      flex-direction: column;
+      gap: 1rem;
+      padding: 1rem;
+
+      .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+
+        .nav-link {
+          padding: 0.5rem 1rem;
+          font-size: 0.75rem;
+        }
+      }
+    }
+  }
+}
+
+// Focus management for accessibility
+.app-container {
+  .nav-link:focus {
+    outline: 2px solid var(--border-focus);
+    outline-offset: 2px;
+  }
+}
+
+// Print styles
+@media print {
+  .app-container {
+    .main-nav {
+      display: none;
+    }
+
+    .main-content {
+      height: auto;
+      overflow: visible;
+    }
+  }
+}

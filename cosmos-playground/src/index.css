@@ -1,0 +1,559 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Import Inter font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&display=swap');
+
+/* CSS Reset and Base Styles */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans text-gray-900 bg-white;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    line-height: 1.5;
+  }
+
+  /* Custom scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-gray-100;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 rounded;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-400;
+  }
+
+  /* Focus styles */
+  :focus {
+    outline: none;
+  }
+
+  :focus-visible {
+    @apply ring-2 ring-blue-500 ring-offset-2;
+    outline: none;
+  }
+
+  /* Selection styles */
+  ::selection {
+    @apply bg-blue-100 text-blue-900;
+  }
+
+  /* Typography improvements */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+  }
+
+  p {
+    line-height: 1.6;
+  }
+
+  /* Form elements */
+  input,
+  textarea,
+  select,
+  button {
+    font-family: inherit;
+    font-size: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  /* Links */
+  a {
+    color: inherit;
+    text-decoration: inherit;
+  }
+
+  /* Images */
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Code */
+  code,
+  pre {
+    @apply font-mono;
+  }
+
+  /* Tables */
+  table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+}
+
+/* Component Layer - Reusable component styles */
+@layer components {
+  /* App Layout */
+  .app-layout {
+    @apply min-h-screen bg-gray-50;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      'header header'
+      'sidebar main';
+  }
+
+  .app-header {
+    grid-area: header;
+    @apply bg-white border-b border-gray-200 px-6 py-4;
+  }
+
+  .app-sidebar {
+    grid-area: sidebar;
+    @apply bg-white border-r border-gray-200 w-64;
+    min-height: calc(100vh - 73px); /* Adjust for header height */
+  }
+
+  .app-main {
+    grid-area: main;
+    @apply overflow-hidden;
+  }
+
+  /* Panel Layouts */
+  .panel-layout {
+    @apply h-full flex flex-col bg-white border border-gray-200 rounded-lg shadow-sm;
+  }
+
+  .panel-header {
+    @apply px-4 py-3 border-b border-gray-200 bg-gray-50;
+  }
+
+  .panel-content {
+    @apply flex-1 p-4 overflow-auto;
+  }
+
+  .panel-footer {
+    @apply px-4 py-3 border-t border-gray-200 bg-gray-50;
+  }
+
+  /* Editor Styles */
+  .editor-container {
+    @apply h-full flex flex-col;
+  }
+
+  .editor-tabs {
+    @apply flex border-b border-gray-200 bg-white;
+  }
+
+  .editor-tab {
+    @apply px-4 py-2 text-sm font-medium text-gray-600 border-b-2 border-transparent hover:text-gray-900 hover:border-gray-300 cursor-pointer transition-colors;
+  }
+
+  .editor-tab.active {
+    @apply text-blue-600 border-blue-500;
+  }
+
+  .editor-content {
+    @apply flex-1 overflow-hidden;
+  }
+
+  /* Monaco Editor Wrapper */
+  .monaco-editor-wrapper {
+    @apply h-full w-full;
+  }
+
+  .monaco-editor-wrapper .monaco-editor {
+    @apply h-full;
+  }
+
+  /* Preview Canvas */
+  .preview-canvas {
+    @apply h-full overflow-auto bg-white;
+    padding: 2rem;
+  }
+
+  .preview-canvas.mobile {
+    max-width: 375px;
+    margin: 0 auto;
+  }
+
+  .preview-canvas.tablet {
+    max-width: 768px;
+    margin: 0 auto;
+  }
+
+  .preview-canvas.desktop {
+    max-width: 1024px;
+    margin: 0 auto;
+  }
+
+  /* Form Styles */
+  .cosmos-form {
+    @apply space-y-6;
+  }
+
+  .cosmos-field {
+    @apply space-y-1;
+  }
+
+  .cosmos-field-label {
+    @apply block text-sm font-medium text-gray-700;
+  }
+
+  .cosmos-field-input {
+    @apply w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 disabled:bg-gray-50 disabled:text-gray-500;
+  }
+
+  .cosmos-field-error {
+    @apply text-sm text-red-600;
+  }
+
+  .cosmos-field-help {
+    @apply text-sm text-gray-500;
+  }
+
+  /* Inspector Styles */
+  .inspector-highlight {
+    @apply ring-2 ring-blue-500 ring-opacity-50 bg-blue-50 bg-opacity-50;
+    position: relative;
+  }
+
+  .inspector-highlight::after {
+    content: '';
+    @apply absolute inset-0 pointer-events-none;
+    border: 2px dashed theme('colors.blue.500');
+    border-radius: 4px;
+  }
+
+  .inspector-hover {
+    @apply ring-1 ring-blue-400 ring-opacity-30 bg-blue-50 bg-opacity-20;
+    cursor: pointer;
+  }
+
+  /* Validation Styles */
+  .validation-error {
+    @apply border-red-300 focus:border-red-500 focus:ring-red-500;
+  }
+
+  .validation-warning {
+    @apply border-yellow-300 focus:border-yellow-500 focus:ring-yellow-500;
+  }
+
+  .validation-success {
+    @apply border-green-300 focus:border-green-500 focus:ring-green-500;
+  }
+
+  /* Button Variants */
+  .btn {
+    @apply inline-flex items-center justify-center px-4 py-2 text-sm font-medium rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply bg-blue-600 text-white hover:bg-blue-700 focus:ring-blue-500;
+  }
+
+  .btn-secondary {
+    @apply bg-gray-600 text-white hover:bg-gray-700 focus:ring-gray-500;
+  }
+
+  .btn-outline {
+    @apply border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 focus:ring-blue-500;
+  }
+
+  .btn-ghost {
+    @apply text-gray-700 hover:bg-gray-100 focus:ring-gray-500;
+  }
+
+  .btn-danger {
+    @apply bg-red-600 text-white hover:bg-red-700 focus:ring-red-500;
+  }
+
+  .btn-success {
+    @apply bg-green-600 text-white hover:bg-green-700 focus:ring-green-500;
+  }
+
+  /* Loading States */
+  .loading-spinner {
+    @apply animate-spin rounded-full border-2 border-gray-300 border-t-blue-600;
+  }
+
+  .loading-dots::after {
+    content: '';
+    animation: loading-dots 1.5s infinite;
+  }
+
+  /* Tooltip Styles */
+  .tooltip {
+    @apply px-2 py-1 text-xs text-white bg-gray-900 rounded shadow-lg;
+    max-width: 200px;
+    word-wrap: break-word;
+  }
+
+  /* Dropdown Styles */
+  .dropdown-menu {
+    @apply absolute z-50 w-48 py-1 mt-2 bg-white border border-gray-200 rounded-md shadow-lg;
+  }
+
+  .dropdown-item {
+    @apply block w-full px-4 py-2 text-sm text-left text-gray-700 hover:bg-gray-100 hover:text-gray-900;
+  }
+
+  /* Modal Styles */
+  .modal-overlay {
+    @apply fixed inset-0 z-50 flex items-center justify-center p-4 bg-black bg-opacity-50;
+  }
+
+  .modal-content {
+    @apply w-full max-w-md p-6 bg-white rounded-lg shadow-xl;
+  }
+
+  /* Resizable Panels */
+  .resizable-handle {
+    @apply bg-gray-200 hover:bg-gray-300 active:bg-gray-400 transition-colors;
+  }
+
+  .resizable-handle-vertical {
+    @apply w-1 cursor-col-resize;
+  }
+
+  .resizable-handle-horizontal {
+    @apply h-1 cursor-row-resize;
+  }
+
+  /* File Tree */
+  .file-tree {
+    @apply text-sm;
+  }
+
+  .file-tree-item {
+    @apply flex items-center py-1 px-2 rounded hover:bg-gray-100 cursor-pointer;
+  }
+
+  .file-tree-item.selected {
+    @apply bg-blue-50 text-blue-700;
+  }
+
+  .file-tree-icon {
+    @apply mr-2 w-4 h-4;
+  }
+
+  /* Status Indicators */
+  .status-dot {
+    @apply w-2 h-2 rounded-full;
+  }
+
+  .status-dot.online {
+    @apply bg-green-500;
+  }
+
+  .status-dot.offline {
+    @apply bg-gray-400;
+  }
+
+  .status-dot.error {
+    @apply bg-red-500;
+  }
+
+  .status-dot.warning {
+    @apply bg-yellow-500;
+  }
+
+  /* Progress Bar */
+  .progress-bar {
+    @apply w-full bg-gray-200 rounded-full h-2;
+  }
+
+  .progress-fill {
+    @apply bg-blue-600 h-2 rounded-full transition-all duration-300;
+  }
+}
+
+/* Utility Layer - Custom utilities and overrides */
+@layer utilities {
+  /* Text utilities */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  /* Layout utilities */
+  .full-bleed {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+  }
+
+  /* Animation utilities */
+  .animate-fade-in {
+    animation: fadeIn 0.2s ease-in-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+
+  .animate-pulse-soft {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  /* Interaction utilities */
+  .drag-none {
+    -webkit-user-drag: none;
+    user-drag: none;
+  }
+
+  .select-none {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  /* Custom shadows */
+  .shadow-soft {
+    box-shadow:
+      0 2px 15px -3px rgba(0, 0, 0, 0.07),
+      0 10px 20px -2px rgba(0, 0, 0, 0.04);
+  }
+
+  .shadow-glow {
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.5);
+  }
+
+  /* Print utilities */
+  @media print {
+    .print-hidden {
+      display: none !important;
+    }
+
+    .print-visible {
+      display: block !important;
+    }
+  }
+
+  /* Dark mode utilities (if needed) */
+  .dark {
+    color-scheme: dark;
+  }
+}
+
+/* Keyframe Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes loading-dots {
+  0%,
+  20% {
+    content: '';
+  }
+  40% {
+    content: '.';
+  }
+  60% {
+    content: '..';
+  }
+  80%,
+  100% {
+    content: '...';
+  }
+}
+
+/* Monaco Editor Theme Overrides */
+.monaco-editor {
+  --vscode-editor-background: #fafafa !important;
+}
+
+.monaco-editor.vs-dark {
+  --vscode-editor-background: #1e1e1e !important;
+}
+
+/* Custom focus ring for accessibility */
+.focus-ring:focus-visible {
+  @apply ring-2 ring-blue-500 ring-offset-2;
+  outline: none;
+}
+
+/* Responsive utilities */
+@media (max-width: 640px) {
+  .app-layout {
+    grid-template-areas:
+      'header'
+      'main';
+    grid-template-columns: 1fr;
+  }
+
+  .app-sidebar {
+    display: none;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .cosmos-field-input {
+    @apply border-2 border-gray-900;
+  }
+
+  .btn-primary {
+    @apply bg-blue-800 border-2 border-blue-900;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
